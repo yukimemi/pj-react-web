@@ -1,5 +1,5 @@
 name = "pj-react-web"
-version = "0.2.0"
+version = "0.3.0"
 
 # Vite + React + TypeScript + Tailwind framework layer. Sits above
 # `pj-pnpm` (which supplies package.json / pnpm scripts) and adds
@@ -62,10 +62,12 @@ src = "vite.config.ts"
 how = "overwrite"
 when = "once"
 
-# Tailwind + PostCSS. tailwind.config.js stays `when = "once"`
+# Tailwind v4 + PostCSS. tailwind.config.js stays `when = "once"`
 # so per-project theme extensions (custom colours, fontFamily,
 # keyframes) don't get reverted; postcss.config.js is static and
-# safe to overwrite.
+# safe to overwrite. It uses the v4 `@tailwindcss/postcss` plugin,
+# so a consumer still on Tailwind v3 has to migrate before taking
+# this layer's next apply.
 [[file]]
 src = "postcss.config.js"
 how = "overwrite"
